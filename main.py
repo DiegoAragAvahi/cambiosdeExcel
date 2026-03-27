@@ -24,6 +24,7 @@ import numpy as np
 ARCHIVO_ANTERIOR = 'muestra_empleados_smx.csv'
 ARCHIVO_NUEVO = 'muestra_empleados_smx_v2.csv'
 SNAPSHOT_SALIDA = 'snapshot_empleados.csv'
+ARCHIVO_RESULTADO = 'resultado_cambios.txt'
 
 # Clave compuesta para identificar registros únicos
 CLAVE = ['NUMERO_EMPLEADO', 'DESC_NOMINA']
@@ -277,22 +278,25 @@ def generar_salida(df_nuevo, altas, bajas, cambios_df):
 
 
 def imprimir_resultados(df_resultado, bajas, df_anterior, df_nuevo):
-    """Imprime el resumen del pipeline por consola."""
+    """Genera el reporte y lo imprime en consola + archivo de texto."""
     sep = '=' * 70
+    lineas = []
 
-    print(f'\n{sep}')
-    print('  PIPELINE DE DETECCIÓN DE CAMBIOS - EMPLEADOS')
-    print(f'{sep}')
+    def out(texto=''):
+        lineas.append(texto)
 
-    print(f'\n  Registros en archivo anterior: {len(df_anterior)}')
-    print(f'  Registros en archivo nuevo:    {len(df_nuevo)}')
+    out(f'\n{sep}')
+    out('  PIPELINE DE DETECCIÓN DE CAMBIOS - EMPLEADOS')
+    out(f'{sep}')
+
+    out(f'\n  Registros en archivo anterior: {len(df_anterior)}')
+    out(f'  Registros en archivo nuevo:    {len(df_nuevo)}')
 
     # --- Métricas ---
-    print(f'\n{sep}')
-    print('  RESUMEN DE MÉTRICAS')
-    print(f'{sep}')
+    out(f'\n{sep}')
+    out('  RESUMEN DE MÉTRICAS')
+    out(f'{sep}')
 
-    tipos_conteo = df_resultado['TIPO_CAMBIO'].value_counts()
     total_cambios = 0
 
     for tipo in [
@@ -302,39 +306,37 @@ def imprimir_resultados(df_resultado, bajas, df_anterior, df_nuevo):
         'Cambios tipo de nomina', 'Cambio de informacion personal',
         'Cambio de nivel', 'Sin cambio'
     ]:
-        # Contar registros que contienen este tipo (puede haber múltiples)
         conteo = df_resultado['TIPO_CAMBIO'].str.contains(tipo, na=False).sum()
         if conteo > 0:
-            print(f'    {tipo:40s} {conteo:>5d}')
+            out(f'    {tipo:40s} {conteo:>5d}')
             if tipo != 'Sin cambio':
                 total_cambios += conteo
 
-    # Bajas por desaparición del archivo
     if len(bajas) > 0:
-        print(f'    {"Baja (eliminado del archivo)":40s} {len(bajas):>5d}')
+        out(f'    {"Baja (eliminado del archivo)":40s} {len(bajas):>5d}')
         total_cambios += len(bajas)
 
-    print(f'    {"─" * 46}')
-    print(f'    {"TOTAL CON CAMBIOS":40s} {total_cambios:>5d}')
+    out(f'    {"─" * 46}')
+    out(f'    {"TOTAL CON CAMBIOS":40s} {total_cambios:>5d}')
 
     # --- Detalle de altas ---
     altas_df = df_resultado[df_resultado['TIPO_CAMBIO'] == 'Alta']
     if len(altas_df) > 0:
-        print(f'\n{sep}')
-        print('  DETALLE: ALTAS')
-        print(f'{sep}')
+        out(f'\n{sep}')
+        out('  DETALLE: ALTAS')
+        out(f'{sep}')
         for _, row in altas_df.iterrows():
-            print(f'    [{row["NUMERO_EMPLEADO"]}] {row["NOMBRES"]} {row["APELLIDO_PATERNO"]} '
-                  f'- {row["DESC_NOMINA"]} - {row["DESC_TRABAJO"]}')
+            out(f'    [{row["NUMERO_EMPLEADO"]}] {row["NOMBRES"]} {row["APELLIDO_PATERNO"]} '
+                f'- {row["DESC_NOMINA"]} - {row["DESC_TRABAJO"]}')
 
     # --- Detalle de bajas por desaparición ---
     if len(bajas) > 0:
-        print(f'\n{sep}')
-        print('  DETALLE: BAJAS (eliminados del archivo)')
-        print(f'{sep}')
+        out(f'\n{sep}')
+        out('  DETALLE: BAJAS (eliminados del archivo)')
+        out(f'{sep}')
         for _, row in bajas.iterrows():
-            print(f'    [{row["NUMERO_EMPLEADO"]}] {row["NOMBRES"]} {row["APELLIDO_PATERNO"]} '
-                  f'- {row["DESC_NOMINA"]}')
+            out(f'    [{row["NUMERO_EMPLEADO"]}] {row["NOMBRES"]} {row["APELLIDO_PATERNO"]} '
+                f'- {row["DESC_NOMINA"]}')
 
     # --- Detalle de cambios ---
     cambios = df_resultado[
@@ -342,20 +344,29 @@ def imprimir_resultados(df_resultado, bajas, df_anterior, df_nuevo):
         & (df_resultado['TIPO_CAMBIO'] != '')
     ].drop_duplicates(subset=['NUMERO_EMPLEADO', 'TIPO_CAMBIO', 'COLUMNAS_MODIFICADAS'])
     if len(cambios) > 0:
-        print(f'\n{sep}')
-        print('  DETALLE: CAMBIOS DETECTADOS')
-        print(f'{sep}')
+        out(f'\n{sep}')
+        out('  DETALLE: CAMBIOS DETECTADOS')
+        out(f'{sep}')
         for _, row in cambios.iterrows():
-            print(f'\n    [{row["NUMERO_EMPLEADO"]}] {row["NOMBRES"]} {row["APELLIDO_PATERNO"]}')
-            print(f'      Tipo:     {row["TIPO_CAMBIO"]}')
-            print(f'      Columnas: {row["COLUMNAS_MODIFICADAS"]}')
+            out(f'\n    [{row["NUMERO_EMPLEADO"]}] {row["NOMBRES"]} {row["APELLIDO_PATERNO"]}')
+            out(f'      Tipo:     {row["TIPO_CAMBIO"]}')
+            out(f'      Columnas: {row["COLUMNAS_MODIFICADAS"]}')
             if row['DETALLE_CAMBIOS']:
                 for cambio in row['DETALLE_CAMBIOS'].split(' | '):
-                    print(f'      → {cambio}')
+                    out(f'      → {cambio}')
 
-    print(f'\n{sep}')
-    print('  FIN DEL REPORTE')
-    print(f'{sep}\n')
+    out(f'\n{sep}')
+    out('  FIN DEL REPORTE')
+    out(f'{sep}\n')
+
+    # Imprimir en consola
+    reporte = '\n'.join(lineas)
+    print(reporte)
+
+    # Guardar en archivo
+    with open(ARCHIVO_RESULTADO, 'w', encoding='utf-8') as f:
+        f.write(reporte)
+    print(f'  Reporte guardado en: {ARCHIVO_RESULTADO}')
 
 
 def actualizar_snapshot(df_nuevo):

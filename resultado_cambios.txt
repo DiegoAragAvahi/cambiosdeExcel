@@ -1,0 +1,109 @@
+
+======================================================================
+  PIPELINE DE DETECCIÓN DE CAMBIOS - EMPLEADOS
+======================================================================
+
+  Registros en archivo anterior: 100
+  Registros en archivo nuevo:    100
+
+======================================================================
+  RESUMEN DE MÉTRICAS
+======================================================================
+    Alta                                         2
+    Reingreso                                    2
+    Baja                                         2
+    Cambio de puesto                             1
+    Cambio de contrato                           1
+    Cambio de tabla de beneficios                1
+    Cambios de supervisor                        4
+    Cambios tipo de nomina                       1
+    Cambio de informacion personal               1
+    Cambio de nivel                              1
+    Sin cambio                                  89
+    Baja (eliminado del archivo)                 2
+    ──────────────────────────────────────────────
+    TOTAL CON CAMBIOS                           18
+
+======================================================================
+  DETALLE: ALTAS
+======================================================================
+    [200001] ANDREA MARTINEZ - SUD_EMPLEADOS - ANALISTA INVENTARIOS.SUD07
+    [200002] MIGUEL TORRES - SMC_SINDICALIZADOS - OPERADOR.SMXOP
+
+======================================================================
+  DETALLE: BAJAS (eliminados del archivo)
+======================================================================
+    [100177] RUBEN DIAZ - SUD_SINDICALIZADOS
+    [100178] JOSEFINA RUIZ - SMC_SINDICALIZADOS
+
+======================================================================
+  DETALLE: CAMBIOS DETECTADOS
+======================================================================
+
+    [100005] JOSE ALVARADO
+      Tipo:     Reingreso
+      Columnas: FEC_BAJA, MOTIVO_BAJA
+      → FEC_BAJA: 23/06/24 → nan
+      → MOTIVO_BAJA: Termino del Contrato → nan
+
+    [100008] JAIME ANDRADE
+      Tipo:     Baja
+      Columnas: FEC_BAJA, MOTIVO_BAJA
+      → FEC_BAJA: nan → 15/03/26
+      → MOTIVO_BAJA: nan → Separacion Voluntaria
+
+    [100009] CARLOS ALBERTO ARENAS
+      Tipo:     Cambio de puesto
+      Columnas: DESC_TRABAJO
+      → DESC_TRABAJO: AYUDANTE GENERAL.SUD15 → SOLDADOR.SUD64
+
+    [100016] MIGUEL ANGEL ASCENCIO
+      Tipo:     Baja, Cambios de supervisor
+      Columnas: SUPERVISOR, FEC_BAJA, MOTIVO_BAJA
+      → SUPERVISOR: 839472 → 703348
+      → FEC_BAJA: nan → 20/03/26
+      → MOTIVO_BAJA: nan → Termino del Contrato
+
+    [10002] LEONARDO DANIEL PADILLA
+      Tipo:     Cambio de informacion personal
+      Columnas: DIR_CALLE, DIR_COLONIA, CORREO
+      → DIR_CALLE: ALLENDE  508 → REFORMA 200
+      → DIR_COLONIA: HIDALGO CENTRO → CENTRO
+      → CORREO: leodanielpadilla93@gmail.com → leodaniel_nuevo@gmail.com
+
+    [10003] JOSE GERARDO LUCIO
+      Tipo:     Cambios de supervisor
+      Columnas: SUPERVISOR
+      → SUPERVISOR: 682 → 777
+
+    [100041] JOSE RAYMUNDO CAMACHO
+      Tipo:     Cambio de contrato
+      Columnas: SIST_ANTG
+      → SIST_ANTG: SUD_2 → SUD_1
+
+    [100042] JUAN MANUEL CORTES
+      Tipo:     Cambios de supervisor
+      Columnas: SUPERVISOR
+      → SUPERVISOR: 200044 → 200537
+
+    [100044] JOSE ROBERTO CASTRO
+      Tipo:     Cambios tipo de nomina
+      Columnas: DESC_NOMINA
+      → DESC_NOMINA: SUD_SINDICALIZADOS → SUD_EMPLEADOS
+
+    [100050] HECTOR CORONA
+      Tipo:     Cambio de nivel
+      Columnas: CLAVE_AREA, ORGANIZACION, LINEA
+      → CLAVE_AREA: OP_OPERACIONES → PR_PRODUCCION
+      → ORGANIZACION: 902113_FORMADO DE CENTROS → 903113_MAQUINADO DE CENTROS
+      → LINEA: LI1 → MC
+
+    [100082] OSCAR ESTRADA
+      Tipo:     Cambio de tabla de beneficios
+      Columnas: DESC_NOMINA, SIST_ANTG
+      → DESC_NOMINA: SUD_EMPLEADOS → SUD_SINDICALIZADOS
+      → SIST_ANTG: SUD_1 → SUD_2
+
+======================================================================
+  FIN DEL REPORTE
+======================================================================
