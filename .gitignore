@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+snapshot_empleados.csv
+~$*
+generar_muestra_v2.py
